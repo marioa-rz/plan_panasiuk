@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Plan Financiero — Método Panasiuk</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&family=Libre+Baskerville:ital@1&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1612;
+      --paper: #f5f0e8;
+      --paper-dark: #ede6d6;
+      --accent: #8b4513;
+      --accent-light: #c8803a;
+      --gold: #c9a84c;
+      --green: #2d5a27;
+      --green-light: #4a8c43;
+      --red: #8b1a1a;
+      --muted: #6b5d4f;
+      --border: #c4b49a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Mono', monospace;
+      min-height: 100vh;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(180, 160, 130, 0.15) 31px, rgba(180, 160, 130, 0.15) 32px);
+      background-size: 100% 32px;
+    }
+
+    /* Grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.6;
+    }
+
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 60px 40px 80px;
+    }
+
+    /* ── HEADER ── */
+    .masthead {
+      border-top: 3px double var(--accent);
+      border-bottom: 3px double var(--accent);
+      padding: 28px 0 24px;
+      margin-bottom: 48px;
+      text-align: center;
+      position: relative;
+    }
+
+    .masthead::before {
+      content: '❧';
+      font-size: 18px;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .masthead-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .masthead h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+      letter-spacing: -0.5px;
+    }
+
+    .masthead h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .masthead-sub {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .masthead::after {
+      content: '— Método Andrés Panasiuk —';
+      display: block;
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic;
+      font-size: 12px;
+      color: var(--gold);
+      margin-top: 10px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── SECTION TITLES ── */
+    .section-label {
+      font-size: 8.5px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .section-title .num {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 2px 6px;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── INCOME BANNER ── */
+    .income-banner {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 28px 32px;
+      margin-bottom: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr 1px 1fr;
+      gap: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .income-banner::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 200px;
+      height: 100%;
+      background: linear-gradient(135deg, transparent 60%, rgba(201, 168, 76, 0.1) 100%);
+    }
+
+    .income-cell {
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .income-cell:first-child {
+      padding-left: 0;
+    }
+
+    .income-cell:last-child {
+      padding-right: 0;
+    }
+
+    .income-divider {
+      background: rgba(255, 255, 255, 0.15);
+      align-self: stretch;
+    }
+
+    .income-label {
+      font-size: 8px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(245, 240, 232, 0.5);
+      margin-bottom: 8px;
+    }
+
+    .income-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .income-note {
+      font-size: 9px;
+      color: rgba(245, 240, 232, 0.4);
+      margin-top: 4px;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── QUINCENA BLOCKS ── */
+    .quincenas {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .quincena-card {
+      background: var(--paper-dark);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .quincena-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .quincena-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+
+    .quincena-card.q1::before {
+      background: var(--accent);
+    }
+
+    .quincena-card.q2::before {
+      background: var(--green);
+    }
+
+    .quincena-header {
+      padding: 20px 20px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .quincena-tag {
+      font-size: 8px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+
+    .q1 .quincena-tag {
+      color: var(--accent);
+    }
+
+    .q2 .quincena-tag {
+      color: var(--green);
+    }
+
+    .quincena-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .quincena-amount span {
+      display: block;
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      color: var(--muted);
+      font-weight: 300;
+      margin-top: 2px;
+    }
+
+    .quincena-body {
+      padding: 16px 20px 20px;
+      flex: 1;
+    }
+
+    .expense-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed rgba(196, 180, 154, 0.5);
+      gap: 8px;
+    }
+
+    .expense-row:last-child {
+      border-bottom: none;
+    }
+
+    .expense-name {
+      font-size: 11px;
+      color: var(--ink);
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .expense-name .cat {
+      display: block;
+      font-size: 8px;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 1px;
+    }
+
+    .expense-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .expense-row.savings .expense-val {
+      color: var(--green);
+    }
+
+    .expense-row.fixed .expense-val {
+      color: var(--accent);
+    }
+
+    .expense-row.variable .expense-val {
+      color: var(--muted);
+    }
+
+    .expense-row.invest .expense-val {
+      color: var(--gold);
+    }
+
+    .quincena-footer {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-label {
+      font-size: 8px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(245, 240, 232, 0.5);
+    }
+
+    .footer-remaining {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .footer-remaining.positive {
+      color: var(--gold);
+    }
+
+    .footer-remaining.negative {
+      color: #e57373;
+    }
+
+    /* ── SAVINGS BREAKDOWN ── */
+    .savings-section {
+      margin-bottom: 40px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease 0.2s, transform 0.6s ease 0.2s;
+    }
+
+    .savings-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .savings-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .saving-cell {
+      border: 1px solid var(--border);
+      padding: 16px 14px;
+      text-align: center;
+      background: var(--paper);
+      position: relative;
+    }
+
+    .saving-cell::before {
+      content: attr(data-icon);
+      font-size: 22px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .saving-cell-name {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .saving-cell-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .saving-cell-annual {
+      font-size: 8.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .saving-cell-bar {
+      height: 3px;
+      background: var(--border);
+      border-radius: 0;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    .saving-cell-fill {
+      height: 100%;
+      background: var(--green-light);
+      width: 0;
+      transition: width 1.2s ease;
+    }
+
+    /* ── BUDGET OVERVIEW TABLE ── */
+    .ledger {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 40px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease 0.3s, transform 0.6s ease 0.3s;
+    }
+
+    .ledger.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .ledger th {
+      font-size: 8px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 8px 12px;
+      text-align: left;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .ledger th:last-child {
+      text-align: right;
+    }
+
+    .ledger td {
+      padding: 10px 12px;
+      font-size: 12px;
+      border-bottom: 1px solid rgba(196, 180, 154, 0.4);
+      vertical-align: middle;
+    }
+
+    .ledger td:last-child {
+      text-align: right;
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .ledger tr.category-header td {
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border: none;
+    }
+
+    .ledger tr.category-header td:last-child {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      font-weight: 400;
+      color: var(--gold);
+    }
+
+    .ledger tr:hover td {
+      background: rgba(196, 180, 154, 0.1);
+    }
+
+    .ledger tr.total-row td {
+      border-top: 2px solid var(--ink);
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 15px;
+      padding-top: 14px;
+    }
+
+    .ledger tr.surplus-row td {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--green);
+      border-top: 3px double var(--green);
+      padding-top: 14px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 7.5px;
+      letter-spacing: 0.15em;
+      padding: 2px 6px;
+      border: 1px solid;
+      text-transform: uppercase;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .pill-fixed {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .pill-savings {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .pill-invest {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .pill-var {
+      border-color: var(--muted);
+      color: var(--muted);
+    }
+
+    /* ── PRINCIPLES ── */
+    .principles {
+      margin-bottom: 40px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease 0.4s, transform 0.6s ease 0.4s;
+    }
+
+    .principles.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .principles-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+      border: 1px solid var(--border);
+      margin-top: 16px;
+    }
+
+    .principle-item {
+      padding: 20px 18px;
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+
+    .principle-item:last-child {
+      border-right: none;
+    }
+
+    .principle-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: rgba(196, 180, 154, 0.3);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .principle-title {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .principle-text {
+      font-size: 11px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* ── QUOTE ── */
+    .pull-quote {
+      border-left: 4px solid var(--gold);
+      padding: 20px 28px;
+      margin: 40px 0;
+      background: rgba(201, 168, 76, 0.05);
+      opacity: 0;
+      transition: opacity 0.8s ease 0.5s;
+    }
+
+    .pull-quote.visible {
+      opacity: 1;
+    }
+
+    .pull-quote p {
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .pull-quote cite {
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── EMERGENCY FUND ── */
+    .emergency {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 28px 32px;
+      margin-bottom: 40px;
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease 0.5s, transform 0.6s ease 0.5s;
+    }
+
+    .emergency.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .emergency-icon {
+      font-size: 48px;
+      flex-shrink: 0;
+      filter: grayscale(1) brightness(2);
+    }
+
+    .emergency-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .emergency-text {
+      font-size: 11px;
+      line-height: 1.7;
+      color: rgba(245, 240, 232, 0.7);
+    }
+
+    .emergency-progress {
+      margin-top: 16px;
+      flex: 1;
+    }
+
+    .ep-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      color: rgba(245, 240, 232, 0.4);
+      margin-bottom: 6px;
+    }
+
+    .ep-bar {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 0;
+      overflow: hidden;
+    }
+
+    .ep-fill {
+      height: 100%;
+      background: var(--gold);
+      width: 0;
+      transition: width 1.5s ease 0.8s;
+    }
+
+    .ep-milestones {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px;
+      font-size: 8px;
+      color: rgba(245, 240, 232, 0.3);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── FOOTER ── */
+    .doc-footer {
+      border-top: 3px double var(--accent);
+      padding-top: 20px;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .doc-footer p {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .doc-footer .fleuron {
+      color: var(--gold);
+      font-size: 16px;
+      margin: 8px 0;
+      display: block;
+    }
+
+    /* ── DONUT CHART ── */
+    .chart-area {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      margin-top: 16px;
+      opacity: 0;
+      transition: opacity 0.6s ease 0.25s;
+    }
+
+    .chart-area.visible {
+      opacity: 1;
+    }
+
+    .donut-wrap {
+      flex-shrink: 0;
+      position: relative;
+      width: 160px;
+      height: 160px;
+    }
+
+    #donut {
+      transform: rotate(-90deg);
+    }
+
+    .donut-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+
+    .donut-total {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .donut-label {
+      font-size: 7px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .legend {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 0;
+      flex-shrink: 0;
+    }
+
+    .legend-name {
+      flex: 1;
+      color: var(--ink);
+    }
+
+    .legend-pct {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .legend-amt {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      min-width: 70px;
+      text-align: right;
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 32px 20px 60px;
+      }
+
+      .quincenas {
+        grid-template-columns: 1fr;
+      }
+
+      .savings-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .principles-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .income-banner {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .income-divider {
+        display: none;
+      }
+
+      .chart-area {
+        flex-direction: column;
+      }
+
+      .masthead h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="page">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-eyebrow">Plan Personal de Finanzas</div>
+      <h1>Control de <em>Gastos</em><br>& Presupuesto</h1>
+      <div class="masthead-sub">Basado en "¿Cómo llego a fin de mes?" · Guatemala · 2026</div>
+    </header>
+
+    <!-- INCOME BANNER -->
+    <div class="income-banner">
+      <div class="income-cell">
+        <div class="income-label">Ingreso mensual total</div>
+        <div class="income-amount">Q4,632.40</div>
+        <div class="income-note">Pago quincenal combinado</div>
+      </div>
+      <div class="income-divider"></div>
+      <div class="income-cell">
+        <div class="income-label">1ra quincena</div>
+        <div class="income-amount">Q2,500</div>
+        <div class="income-note">Gastos fijos + universidad</div>
+      </div>
+      <div class="income-divider"></div>
+      <div class="income-cell">
+        <div class="income-label">2da quincena</div>
+        <div class="income-amount">Q2,132.40</div>
+        <div class="income-note">Ahorro primero + obligaciones</div>
+      </div>
+    </div>
+
+    <!-- PULL QUOTE -->
+    <div class="pull-quote" id="pq1">
+      <p>"Lo importante no es la cantidad que ganamos, sino la cantidad que gastamos. El ser humano puede acostumbrarse
+        a vivir con 200, 500 ó 1,000 al mes."</p>
+      <cite>Andrés Panasiuk — ¿Cómo llego a fin de mes?</cite>
+    </div>
+
+    <!-- QUINCENAS -->
+    <div class="section-label">Distribución quincenal</div>
+    <div class="section-title"><span class="num">01</span>Plan de pago por quincena</div>
+
+    <div class="quincenas">
+      <!-- Q1 -->
+      <div class="quincena-card q1" id="card-q1">
+        <div class="quincena-header">
+          <div>
+            <div class="quincena-tag">Primera quincena</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px;">Gastos fijos del mes</div>
+          </div>
+          <div class="quincena-amount">Q2,500<span>cobro quincenal</span></div>
+        </div>
+        <div class="quincena-body">
+          <div class="expense-row fixed">
+            <div class="expense-name"><span class="cat">Educación</span>Universidad</div>
+            <div class="expense-val">Q1,020</div>
+          </div>
+          <div class="expense-row fixed">
+            <div class="expense-name"><span class="cat">Vivienda</span>Luz y agua (casa)</div>
+            <div class="expense-val">Q350</div>
+          </div>
+          <div class="expense-row fixed">
+            <div class="expense-name"><span class="cat">Vivienda</span>Internet</div>
+            <div class="expense-val">Q300</div>
+          </div>
+          <div class="expense-row fixed">
+            <div class="expense-name"><span class="cat">Suscripciones</span>Photoshop · Spotify · Crunchyroll</div>
+            <div class="expense-val">Q136</div>
+          </div>
+          <div class="expense-row variable">
+            <div class="expense-name"><span class="cat">Variable</span>Personal · Salidas · Transporte U.</div>
+            <div class="expense-val">Q694</div>
+          </div>
+        </div>
+        <div class="quincena-footer">
+          <div class="footer-label">Saldo utilizado</div>
+          <div class="footer-remaining positive">Q2,500</div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="quincena-card q2" id="card-q2">
+        <div class="quincena-header">
+          <div>
+            <div class="quincena-tag">Segunda quincena</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px;font-style:italic;">Ahorro primero, siempre
+            </div>
+          </div>
+          <div class="quincena-amount">Q2,132.40<span>cobro quincenal</span></div>
+        </div>
+        <div class="quincena-body">
+          <div class="expense-row savings">
+            <div class="expense-name"><span class="cat">★ Primero — Ahorro total del mes</span>Se aparta antes de
+              cualquier gasto</div>
+            <div class="expense-val">Q1,000</div>
+          </div>
+          <div class="expense-row invest">
+            <div class="expense-name" style="padding-left:14px;border-left:2px solid var(--gold)"><span
+                class="cat">Inversión · parte del ahorro general (Q365)</span>Acciones de empresas — invertido
+              digitalmente</div>
+            <div class="expense-val" style="color:var(--gold);">Q600</div>
+          </div>
+          <div class="expense-row savings">
+            <div class="expense-name" style="padding-left:14px;border-left:2px solid var(--green-light)"><span
+                class="cat">Efectivo · sobres físicos por meta</span>Navidad Q150 · Inscripción Q185 · Salidas Q300 —
+              guardados en mano</div>
+            <div class="expense-val">Q400</div>
+          </div>
+          <div class="expense-row fixed">
+            <div class="expense-name"><span class="cat">Comunicación</span>Pago celular</div>
+            <div class="expense-val">Q300</div>
+          </div>
+          <div class="expense-row fixed">
+            <div class="expense-name"><span class="cat">Salud</span>Pago de lentes</div>
+            <div class="expense-val">Q545</div>
+          </div>
+          <div class="expense-row variable">
+            <div class="expense-name"><span class="cat">Variable</span>Personal · Salidas · Transporte U.</div>
+            <div class="expense-val">Q287.40</div>
+          </div>
+        </div>
+        <div class="quincena-footer">
+          <div class="footer-label">Saldo utilizado</div>
+          <div class="footer-remaining positive">Q2,132.40</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SAVINGS BREAKDOWN -->
+    <div class="savings-section" id="savings-sec">
+      <div class="section-label">Meta de ahorro</div>
+      <div class="section-title"><span class="num">02</span>Desglose de los Q1,000 mensuales</div>
+      <div class="savings-grid">
+        <div class="saving-cell" data-icon="🎄">
+          <div class="saving-cell-name">Navidad</div>
+          <div class="saving-cell-amount">Q150</div>
+          <div class="saving-cell-annual">Q1,800 / año</div>
+          <div class="saving-cell-bar">
+            <div class="saving-cell-fill" data-pct="15"></div>
+          </div>
+        </div>
+        <div class="saving-cell" data-icon="🎓">
+          <div class="saving-cell-name">Inscripción U.</div>
+          <div class="saving-cell-amount">Q185</div>
+          <div class="saving-cell-annual">Q1,110 / semestre</div>
+          <div class="saving-cell-bar">
+            <div class="saving-cell-fill" data-pct="18.5"></div>
+          </div>
+        </div>
+        <div class="saving-cell" data-icon="✈️">
+          <div class="saving-cell-name">Plan salidas</div>
+          <div class="saving-cell-amount">Q300</div>
+          <div class="saving-cell-annual">Q2,700 en 9 meses</div>
+          <div class="saving-cell-bar">
+            <div class="saving-cell-fill" data-pct="30"></div>
+          </div>
+        </div>
+        <div class="saving-cell" data-icon="🏦">
+          <div class="saving-cell-name">Ahorro general</div>
+          <div class="saving-cell-amount">Q365</div>
+          <div class="saving-cell-annual">Q4,380 / año</div>
+          <div class="saving-cell-bar">
+            <div class="saving-cell-fill" data-pct="36.5"></div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:14px;font-size:10px;color:var(--muted);padding:12px 16px;border:1px dashed var(--border);">
+        ★ De los Q1,000 de ahorro: <strong style="color:var(--gold);">Q600 se invierten digitalmente en acciones de
+          empresas</strong> (parte del ahorro general) · <strong style="color:var(--green);">Q400 se guardan en
+          efectivo</strong> en sobres físicos etiquetados por meta: Navidad · Inscripción U. · Plan Salidas
+      </div>
+    </div>
+
+    <!-- BUDGET LEDGER -->
+    <div class="section-label">Resumen contable</div>
+    <div class="section-title"><span class="num">03</span>Libro de ingresos y egresos mensual</div>
+
+    <table class="ledger" id="ledger">
+      <thead>
+        <tr>
+          <th style="width:50%">Concepto</th>
+          <th>Tipo</th>
+          <th>Monto</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="category-header">
+          <td colspan="2">Ingresos</td>
+          <td>Q4,632.40</td>
+        </tr>
+        <tr>
+          <td>Salario / mesada mensual</td>
+          <td><span class="pill pill-fixed">Fijo</span></td>
+          <td>Q4,632.40</td>
+        </tr>
+
+        <tr class="category-header">
+          <td colspan="2">Ahorro & Inversión</td>
+          <td>Q1,000</td>
+        </tr>
+        <tr>
+          <td>Acciones de empresas</td>
+          <td><span class="pill pill-invest">Inversión</span></td>
+          <td>Q600</td>
+        </tr>
+        <tr>
+          <td>Sobres físicos (metas)</td>
+          <td><span class="pill pill-savings">Ahorro</span></td>
+          <td>Q400</td>
+        </tr>
+
+        <tr class="category-header">
+          <td colspan="2">Educación</td>
+          <td>Q1,020</td>
+        </tr>
+        <tr>
+          <td>Universidad (mensualidad)</td>
+          <td><span class="pill pill-fixed">Fijo</span></td>
+          <td>Q1,020</td>
+        </tr>
+
+        <tr class="category-header">
+          <td colspan="2">Vivienda & Servicios</td>
+          <td>Q650</td>
+        </tr>
+        <tr>
+          <td>Luz y agua</td>
+          <td><span class="pill pill-fixed">Fijo</span></td>
+          <td>Q350</td>
+        </tr>
+        <tr>
+          <td>Internet</td>
+          <td><span class="pill pill-fixed">Fijo</span></td>
+          <td>Q300</td>
+        </tr>
+
+        <tr class="category-header">
+          <td colspan="2">Suscripciones & Celular</td>
+          <td>Q436</td>
+        </tr>
+        <tr>
+          <td>Photoshop · Spotify · Crunchyroll</td>
+          <td><span class="pill pill-fixed">Fijo</span></td>
+          <td>Q136</td>
+        </tr>
+        <tr>
+          <td>Pago celular</td>
+          <td><span class="pill pill-fixed">Fijo</span></td>
+          <td>Q300</td>
+        </tr>
+
+        <tr class="category-header">
+          <td colspan="2">Salud</td>
+          <td>Q545</td>
+        </tr>
+        <tr>
+          <td>Pago de lentes</td>
+          <td><span class="pill pill-fixed">Fijo</span></td>
+          <td>Q545</td>
+        </tr>
+
+        <tr class="category-header">
+          <td colspan="2">Gastos Variables</td>
+          <td>Q981.40</td>
+        </tr>
+        <tr>
+          <td>Q1 — Personal · Salidas · Transporte U.</td>
+          <td><span class="pill pill-var">Variable</span></td>
+          <td>Q694</td>
+        </tr>
+        <tr>
+          <td>Q2 — Personal · Salidas · Transporte U.</td>
+          <td><span class="pill pill-var">Variable</span></td>
+          <td>Q287.40</td>
+        </tr>
+
+        <tr class="total-row">
+          <td colspan="2"><strong>Total egresos del mes</strong></td>
+          <td><strong>Q4,632.40</strong></td>
+        </tr>
+        <tr class="surplus-row">
+          <td colspan="2">Superávit mensual</td>
+          <td>Q0 + colchón emergencia</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- PRINCIPLES -->
+    <div class="principles" id="principles-sec">
+      <div class="section-label">Fundamentos del método</div>
+      <div class="section-title"><span class="num">04</span>Principios Panasiuk en tu plan</div>
+      <div class="principles-grid">
+        <div class="principle-item">
+          <div class="principle-num">01</div>
+          <div class="principle-title">Págate primero</div>
+          <div class="principle-text">Al cobrar la segunda quincena, Q1,000 van al ahorro <em>antes</em> de cualquier
+            otro gasto. Esto es lo primero, sin excepción.</div>
+        </div>
+        <div class="principle-item">
+          <div class="principle-num">02</div>
+          <div class="principle-title">Plan a corto plazo</div>
+          <div class="principle-text">Tu presupuesto quincenal es el "plan de control de gastos" que el libro describe:
+            sabes a dónde va cada quetzal antes de recibirlo.</div>
+        </div>
+        <div class="principle-item">
+          <div class="principle-num">03</div>
+          <div class="principle-title">Dinero disponible = 0</div>
+          <div class="principle-text">Cada centavo tiene una misión. El saldo restante va al colchón de emergencia hasta
+            acumular 2–3 meses de salario (Q9,264–Q13,896).</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DONUT CHART -->
+    <div class="section-label">Visualización</div>
+    <div class="section-title"><span class="num">05</span>Composición del ingreso mensual</div>
+    <div class="chart-area" id="chart-area">
+      <div class="donut-wrap">
+        <svg id="donut" width="160" height="160" viewBox="0 0 160 160">
+          <!-- segments drawn by JS -->
+        </svg>
+        <div class="donut-center">
+          <div class="donut-total">Q4,632</div>
+          <div class="donut-label">mensual</div>
+        </div>
+      </div>
+      <div class="legend" id="legend"></div>
+    </div>
+
+    <!-- EMERGENCY FUND -->
+    <div class="emergency" id="emergency-sec" style="margin-top:40px;">
+      <div class="emergency-icon">🛡</div>
+      <div style="flex:1;">
+        <div class="emergency-title">Colchón de emergencia</div>
+        <div class="emergency-text">El saldo no utilizado de cada quincena se destina al fondo de emergencia. La meta es
+          acumular entre 2 y 3 meses de salario: <strong style="color:var(--gold);">Q9,265 – Q13,897</strong>. Panasiuk
+          dice: "hombre prevenido vale por dos... ¡y más intereses!"</div>
+        <div class="emergency-progress">
+          <div class="ep-label"><span>Acumulación progresiva</span><span>Meta Q13,897</span></div>
+          <div class="ep-bar">
+            <div class="ep-fill" id="ep-fill" data-pct="5"></div>
+          </div>
+          <div class="ep-milestones">
+            <span>Q0</span><span>1 mes</span><span>2 meses</span><span>3 meses</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECOND QUOTE -->
+    <div class="pull-quote" id="pq2" style="margin-top:40px;">
+      <p>"El secreto para el manejo de las finanzas familiares no está en la cantidad que ganamos, sino en la cantidad
+        que gastamos."</p>
+      <cite>Andrés Panasiuk — ¿Cómo llego a fin de mes?</cite>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="doc-footer">
+      <span class="fleuron">❧</span>
+      <p>Plan elaborado con base en el capítulo "Desarrolla un plan para controlar gastos"</p>
+      <p style="margin-top:4px;">¿Cómo llego a fin de mes? · Andrés Panasiuk · Guatemala 2026</p>
+    </footer>
+
+  </div>
+
+  <script>
+    // ── Intersection Observer for animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          // trigger savings bars
+          if (e.target.id === 'savings-sec') {
+            document.querySelectorAll('.saving-cell-fill').forEach(bar => {
+              bar.style.width = bar.dataset.pct + '%';
+            });
+          }
+          // trigger emergency bar
+          if (e.target.id === 'emergency-sec') {
+            const fill = document.getElementById('ep-fill');
+            if (fill) fill.style.width = fill.dataset.pct + '%';
+          }
+        }
+      });
+    }, { threshold: 0.15 });
+
+    ['card-q1', 'card-q2', 'savings-sec', 'ledger', 'principles-sec', 'chart-area', 'emergency-sec', 'pq1', 'pq2'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    // ── Donut chart (pure SVG)
+    const segments = [
+      { label: 'Educación', amount: 1020, color: '#8b4513', pct: 22 },
+      { label: 'Ahorro & Inv.', amount: 1000, color: '#2d5a27', pct: 21.6 },
+      { label: 'Vivienda & Serv.', amount: 650, color: '#c9a84c', pct: 14 },
+      { label: 'Salud & Celular', amount: 845, color: '#5a7a9c', pct: 18.2 },
+      { label: 'Suscripciones', amount: 136, color: '#9c7a5a', pct: 2.9 },
+      { label: 'Gastos variables', amount: 981.40, color: '#6b5d4f', pct: 21.2 },
+    ];
+
+    const svg = document.getElementById('donut');
+    const cx = 80, cy = 80, r = 64, strokeW = 26;
+    const circumference = 2 * Math.PI * r;
+    let offset = 0;
+
+    segments.forEach(seg => {
+      const dash = (seg.pct / 100) * circumference;
+      const gap = circumference - dash;
+      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      circle.setAttribute('cx', cx);
+      circle.setAttribute('cy', cy);
+      circle.setAttribute('r', r);
+      circle.setAttribute('fill', 'none');
+      circle.setAttribute('stroke', seg.color);
+      circle.setAttribute('stroke-width', strokeW);
+      circle.setAttribute('stroke-dasharray', `${dash} ${gap}`);
+      circle.setAttribute('stroke-dashoffset', -offset * circumference / 100);
+      svg.appendChild(circle);
+      offset += seg.pct;
+    });
+
+    // Legend
+    const legend = document.getElementById('legend');
+    segments.forEach(seg => {
+      const item = document.createElement('div');
+      item.className = 'legend-item';
+      item.innerHTML = `
+    <span class="legend-swatch" style="background:${seg.color};"></span>
+    <span class="legend-name">${seg.label}</span>
+    <span class="legend-pct">${seg.pct}%</span>
+    <span class="legend-amt">Q${seg.amount.toLocaleString('es-GT', { minimumFractionDigits: 0 })}</span>
+  `;
+      legend.appendChild(item);
+    });
+
+    // Trigger visible for elements already in viewport on load
+    setTimeout(() => {
+      document.querySelectorAll('#pq1, #card-q1, #card-q2').forEach(el => {
+        el.classList.add('visible');
+      });
+    }, 200);
+  </script>
+</body>
+
+</html>
